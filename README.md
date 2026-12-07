@@ -22,7 +22,7 @@ provider — but it targets the **Bitwarden Secrets Manager** API.
 This tool is the small, boring glue: a CronJob that shells out to `bw`, reads a
 collection's secure notes, and writes Kubernetes Secrets. No ESO, no `bw serve`.
 
-Nothing here is Osmose-specific — it works for **anyone self-hosting
+Nothing here is tied to one organisation — it works for **anyone self-hosting
 Vaultwarden** who wants collection-backed Kubernetes Secrets.
 
 ## Architecture
@@ -177,13 +177,15 @@ Manifests live in [`deploy/`](deploy/) and are Kustomize-able.
      --from-literal=BW_CLIENTSECRET='...'
    ```
 
-2. **Edit** `deploy/cronjob.yaml` (`VAULTWARDEN_SERVER`, `SYNC_MAPPINGS`) and
-   `deploy/rbac.yaml` (one Role + RoleBinding per target namespace).
+2. **Write an overlay** that takes `deploy/` as its base, patches
+   `VAULTWARDEN_SERVER` and `SYNC_MAPPINGS` in the CronJob, and adds one
+   Role + RoleBinding per target namespace, modelled on
+   `deploy/rbac.example.yaml`. The base carries no RBAC and an empty mapping.
 
-3. **Apply** the rest:
+3. **Apply** the overlay:
 
    ```sh
-   kubectl apply -k deploy/
+   kubectl apply -k <your-overlay>/
    ```
 
 4. **Trigger a one-off run** to verify:

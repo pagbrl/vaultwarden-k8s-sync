@@ -38,7 +38,7 @@ type Mapping struct {
 // Config is the fully-resolved runtime configuration.
 type Config struct {
 	// Server is the base URL of the self-hosted Vaultwarden instance, e.g.
-	// https://vaultwarden.services.osmose.co
+	// https://vaultwarden.example.com
 	Server string
 
 	// Password is the master password used to unlock the vault (BW_PASSWORD).

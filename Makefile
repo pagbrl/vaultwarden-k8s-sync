@@ -1,6 +1,6 @@
 BINARY      := vaultwarden-k8s-sync
 PKG         := ./cmd/vaultwarden-k8s-sync
-IMAGE       ?= ghcr.io/osmose-club-hotels/vaultwarden-k8s-sync
+IMAGE       ?= ghcr.io/pagbrl/vaultwarden-k8s-sync
 TAG         ?= latest
 BW_CLI_VERSION ?= 2024.9.0
 

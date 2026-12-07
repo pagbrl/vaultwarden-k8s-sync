@@ -3,11 +3,11 @@ kind: Kustomization
 
 # The bootstrap Secret is intentionally NOT included here — it must be applied
 # out-of-band (see bootstrap-secret.example.yaml). Keep real credentials out of
-# version control.
+# version control. Likewise the RBAC: copy rbac.example.yaml (one Role +
+# RoleBinding per target namespace) into your overlay.
 resources:
   - namespace.yaml
   - serviceaccount.yaml
-  - rbac.yaml
   - pvc.yaml
   - cronjob.yaml
 

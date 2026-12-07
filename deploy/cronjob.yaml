@@ -59,22 +59,13 @@ spec:
               args: []
               env:
                 - name: VAULTWARDEN_SERVER
-                  value: "https://vaultwarden.services.osmose.co"
-                # Mapping of collectionID -> (namespace, secretName).
-                # JSON array; one entry per Secret to reconcile.
-                # perItem: each secure-note item in the collection becomes its own
-                # Secret named after the item (e.g. Tech/kube-staging item
-                # "backend-env" -> Secret app-staging/backend-env, consumed by the
-                # backend Deployment's envFrom secretRef: backend-env).
-                # Collection: Tech/kube-staging — holds ONLY the k8s <svc>-env items
-                # (the legacy ansible service items stay in Tech/ansible-staging and
-                # are intentionally NOT synced into the cluster).
+                  value: "https://vaultwarden.example.com"
+                # Mapping of collectionID -> namespace. JSON array, one entry
+                # per collection. perItem: each secure-note item becomes its own
+                # Secret named after the item. Empty here: an overlay sets it,
+                # with the RBAC for every namespace it names.
                 - name: SYNC_MAPPINGS
-                  value: |
-                    [
-                      {"collectionId":"ee2fb052-a055-4991-ae47-ae5e85544631","namespace":"app-staging","perItem":true},
-                      {"collectionId":"472b660f-2966-46cd-9cfe-2913e4128070","namespace":"app-labs","perItem":true}
-                    ]
+                  value: "[]"
                 # Bootstrap credentials come from the out-of-band Secret.
                 - name: BW_PASSWORD
                   valueFrom:
